@@ -36,7 +36,7 @@ class _AdminDashboardState extends State<AdminDashboard> with SingleTickerProvid
   Future<void> _loadStats() async {
     setState(() { _loadingStats = true; _statsError = null; });
     try {
-      final row = await Supabase.instance.client.from('admin_stats').select().single();
+      final row = await Supabase.instance.client.rpc('get_admin_stats') as Map<String, dynamic>;
       if (mounted) setState(() { _stats = row; _loadingStats = false; });
     } catch (e) {
       if (mounted) setState(() { _statsError = e.toString(); _loadingStats = false; });
