@@ -949,6 +949,48 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'보관함 선택'**
   String get selectStorage;
+
+  /// 태그 카테고리: 대분류
+  ///
+  /// In ko, this message translates to:
+  /// **'대분류'**
+  String get tagGroup;
+
+  /// 전체 옷 보기 화면 타이틀
+  ///
+  /// In ko, this message translates to:
+  /// **'전체 옷'**
+  String get allClothesTitle;
+
+  /// 보관함별 탭 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'보관함별'**
+  String get byStorage;
+
+  /// 카테고리별 탭 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'카테고리별'**
+  String get byCategory;
+
+  /// 미분류 그룹 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'미분류'**
+  String get groupUncategorized;
+
+  /// AI 자동 분류 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'자동 분류'**
+  String get autoClassify;
+
+  /// 자동 분류 완료 메시지
+  ///
+  /// In ko, this message translates to:
+  /// **'{count}개 자동 분류 완료'**
+  String classifyDone(int count);
 }
 
 class _AppLocalizationsDelegate

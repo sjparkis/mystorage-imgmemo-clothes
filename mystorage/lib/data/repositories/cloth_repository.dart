@@ -18,6 +18,16 @@ class ClothRepository {
     return rows.map((r) => Cloth.fromMap(r)).toList();
   }
 
+  Future<List<Cloth>> fetchAllByOrg() async {
+    final orgId = await getOrCreateOrgId();
+    final rows = await _db
+        .from('clothes')
+        .select('*, storages(name, storage_type), clothes_tags(ai_generated, tags(id, name, category))')
+        .eq('org_id', orgId)
+        .order('created_at');
+    return rows.map((r) => Cloth.fromMap(r)).toList();
+  }
+
   Future<String> getOrCreateOrgId() => StorageRepository().getOrCreateOrgId();
 
   Future<Map<String, int>> fetchCountsByOrg() async {

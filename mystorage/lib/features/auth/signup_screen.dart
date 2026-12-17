@@ -28,6 +28,8 @@ class _SignUpViewState extends State<_SignUpView> {
   final _emailCtrl = TextEditingController();
   final _pwCtrl = TextEditingController();
   final _pwConfirmCtrl = TextEditingController();
+  bool _obscurePw = true;
+  bool _obscurePwConfirm = true;
 
   @override
   void dispose() {
@@ -134,22 +136,40 @@ class _SignUpViewState extends State<_SignUpView> {
                       const SizedBox(height: 12),
                       TextField(
                         controller: _pwCtrl,
-                        obscureText: true,
+                        obscureText: _obscurePw,
                         style: GoogleFonts.inter(
                             fontSize: 14, color: const Color(0xFF2C2416)).copyWith(fontFamilyFallback: const ['ChosunSm']),
                         decoration: InputDecoration(
                           labelText: l10n.password,
                           helperText: l10n.passwordMinLength,
                           helperStyle: const TextStyle(fontSize: 11, color: Color(0xFF9B8E7E)),
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _obscurePw ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                              size: 18,
+                              color: const Color(0xFF9B8E7E),
+                            ),
+                            onPressed: () => setState(() => _obscurePw = !_obscurePw),
+                          ),
                         ),
                       ),
                       const SizedBox(height: 12),
                       TextField(
                         controller: _pwConfirmCtrl,
-                        obscureText: true,
+                        obscureText: _obscurePwConfirm,
                         style: GoogleFonts.inter(
                             fontSize: 14, color: const Color(0xFF2C2416)).copyWith(fontFamilyFallback: const ['ChosunSm']),
-                        decoration: InputDecoration(labelText: l10n.passwordConfirm),
+                        decoration: InputDecoration(
+                          labelText: l10n.passwordConfirm,
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _obscurePwConfirm ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                              size: 18,
+                              color: const Color(0xFF9B8E7E),
+                            ),
+                            onPressed: () => setState(() => _obscurePwConfirm = !_obscurePwConfirm),
+                          ),
+                        ),
                       ),
                       const SizedBox(height: 28),
                       BlocBuilder<AuthBloc, AuthState>(

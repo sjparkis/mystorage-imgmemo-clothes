@@ -472,4 +472,27 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get selectStorage => '보관함 선택';
+
+  @override
+  String get tagGroup => '대분류';
+
+  @override
+  String get allClothesTitle => '전체 옷';
+
+  @override
+  String get byStorage => '보관함별';
+
+  @override
+  String get byCategory => '카테고리별';
+
+  @override
+  String get groupUncategorized => '미분류';
+
+  @override
+  String get autoClassify => '자동 분류';
+
+  @override
+  String classifyDone(int count) {
+    return '$count개 자동 분류 완료';
+  }
 }
