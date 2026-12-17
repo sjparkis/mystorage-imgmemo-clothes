@@ -156,5 +156,18 @@
   "settingsShowTrash": "Show trash storage",
   "settingsShowSale": "Show sale storage",
   "storageVisibility": "Storage visibility",
-  "selectStorage": "Select storage"
+  "selectStorage": "Select storage",
+
+  "tagGroup": "Category",
+  "allClothesTitle": "All Clothes",
+  "byStorage": "By Storage",
+  "byCategory": "By Category",
+  "groupUncategorized": "Uncategorized",
+
+  "autoClassify": "Auto Classify",
+  "classifyDone": "{count} items classified",
+  "@classifyDone": {
+    "description": "Auto classify done message",
+    "placeholders": {"count": {"type": "int"}}
+  }
 }

@@ -32,6 +32,7 @@ class _LoginViewState extends State<_LoginView> {
   bool _showForm = false;
   bool _saveId = false;
   bool _savePw = false;
+  bool _obscurePw = true;
 
   static const _keyEmail = 'saved_email';
   static const _keyPw = 'saved_pw';
@@ -174,7 +175,7 @@ class _LoginViewState extends State<_LoginView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Spacer(flex: 2),
+                const Spacer(flex: 1),
                 Text(
                   'MY',
                   style: GoogleFonts.playfairDisplay(
@@ -185,23 +186,23 @@ class _LoginViewState extends State<_LoginView> {
                     letterSpacing: -2,
                   ).copyWith(fontFamilyFallback: const ['ChosunSm']),
                 ),
-                Text(
-                  'STORAGE',
-                  style: GoogleFonts.playfairDisplay(
-                    fontSize: 72,
-                    fontWeight: FontWeight.w700,
-                    color: const Color(0xFF8B7355),
-                    height: 0.9,
-                    letterSpacing: -2,
-                  ).copyWith(fontFamilyFallback: const ['ChosunSm']),
-                ),
-                const SizedBox(height: 24),
-                Container(
-                  width: 40,
-                  height: 1,
-                  color: const Color(0xFF8B7355),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'STORAGE',
+                    style: GoogleFonts.playfairDisplay(
+                      fontSize: 72,
+                      fontWeight: FontWeight.w700,
+                      color: const Color(0xFF8B7355),
+                      height: 0.9,
+                      letterSpacing: -2,
+                    ).copyWith(fontFamilyFallback: const ['ChosunSm']),
+                  ),
                 ),
                 const SizedBox(height: 20),
+                Container(width: 40, height: 1, color: const Color(0xFF8B7355)),
+                const SizedBox(height: 14),
                 Text(
                   l10n.loginSubtitle,
                   style: GoogleFonts.cormorant(
@@ -211,7 +212,23 @@ class _LoginViewState extends State<_LoginView> {
                     fontWeight: FontWeight.w400,
                   ).copyWith(fontFamilyFallback: const ['ChosunSm']),
                 ),
-                const Spacer(flex: 3),
+                const Spacer(flex: 1),
+                Center(
+                  child: ShaderMask(
+                    shaderCallback: (rect) => LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Colors.white, Colors.white, Colors.transparent],
+                      stops: const [0.0, 0.75, 1.0],
+                    ).createShader(rect),
+                    blendMode: BlendMode.dstIn,
+                    child: Image.asset(
+                      'assets/images/character.png',
+                      width: size.width * 0.65,
+                    ),
+                  ),
+                ),
+                const Spacer(flex: 1),
                 GestureDetector(
                   onTap: () => setState(() => _showForm = true),
                   child: Container(
@@ -310,9 +327,19 @@ class _LoginViewState extends State<_LoginView> {
                   const SizedBox(height: 12),
                   TextField(
                     controller: _pwCtrl,
-                    obscureText: true,
+                    obscureText: _obscurePw,
                     style: GoogleFonts.inter(fontSize: 14, color: const Color(0xFF2C2416)).copyWith(fontFamilyFallback: const ['ChosunSm']),
-                    decoration: InputDecoration(labelText: l10n.password),
+                    decoration: InputDecoration(
+                      labelText: l10n.password,
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          _obscurePw ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                          size: 18,
+                          color: const Color(0xFF9B8E7E),
+                        ),
+                        onPressed: () => setState(() => _obscurePw = !_obscurePw),
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 16),
                   Row(

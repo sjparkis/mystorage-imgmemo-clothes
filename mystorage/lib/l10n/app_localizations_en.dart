@@ -478,4 +478,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectStorage => 'Select storage';
+
+  @override
+  String get tagGroup => 'Category';
+
+  @override
+  String get allClothesTitle => 'All Clothes';
+
+  @override
+  String get byStorage => 'By Storage';
+
+  @override
+  String get byCategory => 'By Category';
+
+  @override
+  String get groupUncategorized => 'Uncategorized';
+
+  @override
+  String get autoClassify => 'Auto Classify';
+
+  @override
+  String classifyDone(int count) {
+    return '$count items classified';
+  }
 }

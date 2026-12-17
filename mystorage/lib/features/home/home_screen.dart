@@ -307,6 +307,11 @@ class _HomeScreenState extends State<HomeScreen> {
               label: AppLocalizations.of(context).navHome,
             ),
             NavigationDestination(
+              icon: const Icon(Icons.checkroom_outlined),
+              selectedIcon: const Icon(Icons.checkroom),
+              label: AppLocalizations.of(context).allClothesTitle,
+            ),
+            NavigationDestination(
               icon: const Icon(Icons.search_outlined),
               selectedIcon: const Icon(Icons.search),
               label: AppLocalizations.of(context).navSearch,
@@ -330,10 +335,11 @@ class _HomeScreenState extends State<HomeScreen> {
           selectedIndex: 0,
           onDestinationSelected: (i) {
             switch (i) {
-              case 1: context.push('/search');
-              case 2: context.push('/qr-scan');
-              case 3: context.push('/organize');
-              case 4: context.push('/profile').then((_) => _load());
+              case 1: context.push('/all-clothes');
+              case 2: context.push('/search');
+              case 3: context.push('/qr-scan');
+              case 4: context.push('/organize');
+              case 5: context.push('/profile').then((_) => _load());
             }
           },
         ),

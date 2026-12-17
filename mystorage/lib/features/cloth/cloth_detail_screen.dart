@@ -321,10 +321,11 @@ class _ClothDetailScreenState extends State<ClothDetailScreen> {
   }
 
   static const _categoryOrder = [
-    'type', 'color', 'material', 'season', 'style', 'condition', 'brand', 'custom'
+    'group', 'type', 'color', 'material', 'season', 'style', 'condition', 'brand', 'custom'
   ];
 
   String _catLabel(String cat, AppLocalizations l10n) => switch (cat) {
+    'group' => l10n.tagGroup,
     'color' => l10n.tagColor,
     'type' => l10n.tagType,
     'material' => l10n.tagMaterial,

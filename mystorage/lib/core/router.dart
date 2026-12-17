@@ -7,6 +7,7 @@ import '../features/storage/storage_detail_screen.dart';
 import '../features/storage/add_storage_screen.dart';
 import '../features/cloth/add_cloth_screen.dart';
 import '../features/cloth/cloth_detail_screen.dart';
+import '../features/cloth/all_clothes_screen.dart';
 import '../features/qr/qr_scan_screen.dart';
 import '../features/qr/qr_sticker_screen.dart';
 import '../features/search/search_screen.dart';
@@ -53,6 +54,7 @@ final appRouter = GoRouter(
       builder: (_, state) =>
           ClothDetailScreen(clothId: state.pathParameters['id']!),
     ),
+    GoRoute(path: '/all-clothes', builder: (_, __) => const AllClothesScreen()),
     GoRoute(path: '/search', builder: (_, __) => const SearchScreen()),
     GoRoute(path: '/qr-scan', builder: (_, __) => const QrScanScreen()),
     GoRoute(
