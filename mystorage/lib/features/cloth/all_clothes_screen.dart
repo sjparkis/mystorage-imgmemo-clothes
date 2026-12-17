@@ -6,6 +6,7 @@ import '../../data/models/tag.dart';
 import '../../data/repositories/cloth_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/ai_tag_service.dart';
+import '../../core/widgets/app_loading.dart';
 
 enum _ViewMode { grid, tree }
 
@@ -60,8 +61,13 @@ class _AllClothesScreenState extends State<AllClothesScreen>
   Future<void> _load() async {
     if (!mounted) return;
     setState(() { _loading = true; _error = null; });
+    final start = DateTime.now();
     try {
       final clothes = await _repo.fetchAllByOrg();
+      final elapsed = DateTime.now().difference(start).inMilliseconds;
+      if (elapsed < 3000) {
+        await Future.delayed(Duration(milliseconds: 3000 - elapsed));
+      }
       if (mounted) setState(() { _clothes = clothes; _loading = false; });
     } catch (e) {
       if (mounted) setState(() { _error = e.toString(); _loading = false; });
@@ -257,12 +263,7 @@ class _AllClothesScreenState extends State<AllClothesScreen>
         ),
       ),
       body: _loading
-          ? const Center(
-              child: CircularProgressIndicator(
-                strokeWidth: 1.5,
-                color: Color(0xFF8B7355),
-              ),
-            )
+          ? const AppLoading()
           : _error != null
               ? Center(
                   child: Column(
@@ -439,9 +440,9 @@ class _ClothesView extends StatelessWidget {
                 childCount: grouped[key]!.length,
               ),
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
+                crossAxisCount: 3,
                 childAspectRatio: 0.78,
-                mainAxisSpacing: 16,
+                mainAxisSpacing: 20,
                 crossAxisSpacing: 12,
               ),
             ),
@@ -721,14 +722,17 @@ class _AllClothCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
-            child: cloth.photoUrl != null
-                ? Image.network(
-                    cloth.photoUrl!,
-                    fit: BoxFit.cover,
-                    width: double.infinity,
-                    errorBuilder: (_, __, ___) => _placeholder(),
-                  )
-                : _placeholder(),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: cloth.photoUrl != null
+                  ? Image.network(
+                      cloth.photoUrl!,
+                      fit: BoxFit.cover,
+                      width: double.infinity,
+                      errorBuilder: (_, __, ___) => _placeholder(),
+                    )
+                  : _placeholder(),
+            ),
           ),
           const SizedBox(height: 8),
           Text(

@@ -17,22 +17,25 @@ class StorageCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
-            child: storage.photoUrl != null
-                ? Image.network(
-                    storage.photoUrl!,
-                    fit: BoxFit.cover,
-                    width: double.infinity,
-                    errorBuilder: (_, __, ___) => _placeholder(),
-                  )
-                : _placeholder(),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: storage.photoUrl != null
+                  ? Image.network(
+                      storage.photoUrl!,
+                      fit: BoxFit.cover,
+                      width: double.infinity,
+                      errorBuilder: (_, __, ___) => _placeholder(),
+                    )
+                  : _placeholder(),
+            ),
           ),
           const SizedBox(height: 10),
           Text(
             storage.name.toUpperCase(),
             style: GoogleFonts.inter(
-              fontSize: 13,
+              fontSize: 11,
               fontWeight: FontWeight.w700,
-              letterSpacing: 1.5,
+              letterSpacing: 1.2,
               color: const Color(0xFF2C2416),
             ).copyWith(fontFamilyFallback: const ['ChosunSm']),
             maxLines: 1,

@@ -15,7 +15,7 @@
   }
 
   .cover {
-    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+    background: linear-gradient(135deg, #1C1510 0%, #2C1E14 100%);
     color: white;
     padding: 60px 48px;
   }
@@ -569,9 +569,9 @@
   <h1>MyStorage 스토리보드</h1>
   <p>화면 흐름 및 사용자 여정 (User Flow Diagram)</p>
   <div class="meta">
-    <span>버전 1.0</span>
+    <span>버전 1.2</span>
     <span>Flutter · GoRouter · Supabase · BLoC</span>
-    <span>2026-11-23</span>
+    <span>2026-12-17</span>
   </div>
 </header>
 
@@ -585,6 +585,7 @@
     <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
       <span class="route-badge">/login</span>
       <span class="route-badge">/</span>
+      <span class="route-badge">/all-clothes</span>
       <span class="route-badge">/storage/add</span>
       <span class="route-badge">/storage/:id</span>
       <span class="route-badge">/cloth/add/:storageId</span>
@@ -616,7 +617,9 @@
         <div style="display: flex; align-items: center; gap: 8px;">
           <span style="font-size: 11px; color: #EF4444; font-weight: 700;">NO</span>
           <div class="flow-arrow-h"><div class="h-line"><div class="line"></div><div class="tip"></div></div></div>
-          <div class="flow-node">/login<br><span style="font-size:11px;font-weight:400;color:#9CA3AF">LoginScreen</span></div>
+          <div class="flow-node">/login<br><span style="font-size:11px;font-weight:400;color:#9CA3AF">인트로 → ENTER 버튼</span></div>
+          <div class="flow-arrow-h"><div class="h-line"><div class="line"></div><div class="tip"></div></div></div>
+          <div class="flow-node">/login<br><span style="font-size:11px;font-weight:400;color:#9CA3AF">이메일 / Google 로그인</span></div>
           <div class="flow-arrow-h"><div class="h-line"><div class="line"></div><div class="tip"></div></div></div>
           <div class="flow-node end">로그인 성공<br><span style="font-size:11px;font-weight:400;color:#065F46">→ /</span></div>
         </div>
@@ -625,6 +628,13 @@
           <div class="flow-arrow-h"><div class="h-line"><div class="line"></div><div class="tip"></div></div></div>
           <div class="flow-node end">/ (HomeScreen)</div>
         </div>
+      </div>
+    </div>
+    <div style="margin-top: 20px;">
+      <div class="info-box">
+        <strong>로그인 화면 개편 (v1.2):</strong> 인트로 모드에서 화면 상단 50%에 서랍장 소녀 캐릭터 히어로 이미지를 표시합니다 (보라-다크브라운 그라디언트 배경, 하단 페이드 효과).
+        하단에 MY STORAGE 텍스트와 ENTER 버튼이 위치하며, ENTER 탭 시 이메일/Google 로그인 폼으로 전환됩니다.
+        비밀번호 필드에 보기/숨기기 토글이 추가되었습니다.
       </div>
     </div>
   </div>
@@ -673,8 +683,10 @@
               </div>
               <div class="phone-navbar">
                 <div class="nav-item active"><div class="nav-icon">🏠</div><div>홈</div></div>
+                <div class="nav-item"><div class="nav-icon">👕</div><div>전체 옷</div></div>
                 <div class="nav-item"><div class="nav-icon">🔍</div><div>검색</div></div>
                 <div class="nav-item"><div class="nav-icon">📷</div><div>QR</div></div>
+                <div class="nav-item"><div class="nav-icon">🤖</div><div>AI 정리</div></div>
                 <div class="nav-item"><div class="nav-icon">👤</div><div>나의</div></div>
               </div>
             </div>
@@ -744,8 +756,10 @@
               </div>
               <div class="phone-navbar">
                 <div class="nav-item active"><div class="nav-icon">🏠</div><div>홈</div></div>
+                <div class="nav-item"><div class="nav-icon">👕</div><div>전체 옷</div></div>
                 <div class="nav-item"><div class="nav-icon">🔍</div><div>검색</div></div>
                 <div class="nav-item"><div class="nav-icon">📷</div><div>QR</div></div>
+                <div class="nav-item"><div class="nav-icon">🤖</div><div>AI 정리</div></div>
                 <div class="nav-item"><div class="nav-icon">👤</div><div>나의</div></div>
               </div>
             </div>
@@ -788,8 +802,10 @@
               </div>
               <div class="phone-navbar">
                 <div class="nav-item active"><div class="nav-icon">🏠</div><div>홈</div></div>
+                <div class="nav-item"><div class="nav-icon">👕</div><div>전체 옷</div></div>
                 <div class="nav-item"><div class="nav-icon">🔍</div><div>검색</div></div>
                 <div class="nav-item"><div class="nav-icon">📷</div><div>QR</div></div>
+                <div class="nav-item"><div class="nav-icon">🤖</div><div>AI 정리</div></div>
                 <div class="nav-item"><div class="nav-icon">👤</div><div>나의</div></div>
               </div>
             </div>
@@ -831,8 +847,10 @@
               </div>
               <div class="phone-navbar">
                 <div class="nav-item active"><div class="nav-icon">🏠</div><div>홈</div></div>
+                <div class="nav-item"><div class="nav-icon">👕</div><div>전체 옷</div></div>
                 <div class="nav-item"><div class="nav-icon">🔍</div><div>검색</div></div>
                 <div class="nav-item"><div class="nav-icon">📷</div><div>QR</div></div>
+                <div class="nav-item"><div class="nav-icon">🤖</div><div>AI 정리</div></div>
                 <div class="nav-item"><div class="nav-icon">👤</div><div>나의</div></div>
               </div>
             </div>
@@ -963,8 +981,10 @@
               </div>
               <div class="phone-navbar">
                 <div class="nav-item active"><div class="nav-icon">🏠</div><div>홈</div></div>
+                <div class="nav-item"><div class="nav-icon">👕</div><div>전체 옷</div></div>
                 <div class="nav-item"><div class="nav-icon">🔍</div><div>검색</div></div>
                 <div class="nav-item"><div class="nav-icon">📷</div><div>QR</div></div>
+                <div class="nav-item"><div class="nav-icon">🤖</div><div>AI 정리</div></div>
                 <div class="nav-item"><div class="nav-icon">👤</div><div>나의</div></div>
               </div>
             </div>
@@ -1055,8 +1075,10 @@
               </div>
               <div class="phone-navbar">
                 <div class="nav-item"><div class="nav-icon">🏠</div><div>홈</div></div>
+                <div class="nav-item"><div class="nav-icon">👕</div><div>전체 옷</div></div>
                 <div class="nav-item"><div class="nav-icon">🔍</div><div>검색</div></div>
                 <div class="nav-item active"><div class="nav-icon">📷</div><div>QR</div></div>
+                <div class="nav-item"><div class="nav-icon">🤖</div><div>AI 정리</div></div>
                 <div class="nav-item"><div class="nav-icon">👤</div><div>나의</div></div>
               </div>
             </div>
@@ -1086,8 +1108,10 @@
               <div class="phone-body"></div>
               <div class="phone-navbar">
                 <div class="nav-item"><div class="nav-icon">🏠</div><div>홈</div></div>
-                <div class="nav-item" style="color:#4F46E5; background:#EEF2FF; border-radius:8px; padding:2px 6px;"><div class="nav-icon">🔍</div><div>검색</div></div>
+                <div class="nav-item"><div class="nav-icon">👕</div><div>전체 옷</div></div>
+                <div class="nav-item" style="color:#4F46E5; background:#EEF2FF; border-radius:8px; padding:2px 4px;"><div class="nav-icon">🔍</div><div>검색</div></div>
                 <div class="nav-item"><div class="nav-icon">📷</div><div>QR</div></div>
+                <div class="nav-item"><div class="nav-icon">🤖</div><div>AI 정리</div></div>
                 <div class="nav-item"><div class="nav-icon">👤</div><div>나의</div></div>
               </div>
             </div>
@@ -1122,8 +1146,10 @@
               </div>
               <div class="phone-navbar">
                 <div class="nav-item"><div class="nav-icon">🏠</div><div>홈</div></div>
+                <div class="nav-item"><div class="nav-icon">👕</div><div>전체 옷</div></div>
                 <div class="nav-item active"><div class="nav-icon">🔍</div><div>검색</div></div>
                 <div class="nav-item"><div class="nav-icon">📷</div><div>QR</div></div>
+                <div class="nav-item"><div class="nav-icon">🤖</div><div>AI 정리</div></div>
                 <div class="nav-item"><div class="nav-icon">👤</div><div>나의</div></div>
               </div>
             </div>
@@ -1171,8 +1197,10 @@
               </div>
               <div class="phone-navbar">
                 <div class="nav-item"><div class="nav-icon">🏠</div><div>홈</div></div>
+                <div class="nav-item"><div class="nav-icon">👕</div><div>전체 옷</div></div>
                 <div class="nav-item active"><div class="nav-icon">🔍</div><div>검색</div></div>
                 <div class="nav-item"><div class="nav-icon">📷</div><div>QR</div></div>
+                <div class="nav-item"><div class="nav-icon">🤖</div><div>AI 정리</div></div>
                 <div class="nav-item"><div class="nav-icon">👤</div><div>나의</div></div>
               </div>
             </div>
@@ -1243,8 +1271,10 @@
               </div>
               <div class="phone-navbar">
                 <div class="nav-item"><div class="nav-icon">🏠</div><div>홈</div></div>
+                <div class="nav-item"><div class="nav-icon">👕</div><div>전체 옷</div></div>
                 <div class="nav-item"><div class="nav-icon">🔍</div><div>검색</div></div>
                 <div class="nav-item"><div class="nav-icon">📷</div><div>QR</div></div>
+                <div class="nav-item"><div class="nav-icon">🤖</div><div>AI 정리</div></div>
                 <div class="nav-item active"><div class="nav-icon">👤</div><div>나의</div></div>
               </div>
             </div>
@@ -1316,6 +1346,181 @@
           </div>
           <div class="phone-label">결제 (OS 네이티브)</div>
           <div class="phone-route">RevenueCat SDK</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 흐름 8: 전체 옷 보기 -->
+  <div class="flow-block">
+    <div class="flow-label">8. 전체 옷 보기 흐름 (AllClothesScreen)</div>
+    <div class="flow-row">
+
+      <!-- HomeScreen 진입 -->
+      <div class="flow-step">
+        <div class="phone">
+          <div class="phone-frame" style="min-height: 280px;">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-appbar">
+                <div class="phone-appbar-title">MyStorage</div>
+              </div>
+              <div class="phone-body"></div>
+              <div class="phone-navbar">
+                <div class="nav-item"><div class="nav-icon">🏠</div><div>홈</div></div>
+                <div class="nav-item" style="color:#4F46E5; background:#EEF2FF; border-radius:8px; padding:2px 3px;"><div class="nav-icon">👕</div><div>전체 옷</div></div>
+                <div class="nav-item"><div class="nav-icon">🔍</div><div>검색</div></div>
+                <div class="nav-item"><div class="nav-icon">📷</div><div>QR</div></div>
+                <div class="nav-item"><div class="nav-icon">🤖</div><div>AI 정리</div></div>
+                <div class="nav-item"><div class="nav-icon">👤</div><div>나의</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-label">홈 화면</div>
+          <div class="phone-route">/</div>
+        </div>
+      </div>
+
+      <div class="arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-label">전체 탭</div>
+      </div>
+
+      <!-- AllClothesScreen 그리드 -->
+      <div class="flow-step">
+        <div class="phone">
+          <div class="phone-frame" style="min-height: 280px;">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-appbar">
+                <div class="phone-appbar-title">전체 옷</div>
+                <div class="phone-appbar-icon">▤</div>
+              </div>
+              <div class="phone-body">
+                <div style="display:flex; gap:3px; margin-bottom:6px;">
+                  <div style="font-size:7px; background:#4F46E5; color:white; border-radius:4px; padding:2px 5px; font-weight:700;">보관함별</div>
+                  <div style="font-size:7px; background:#E5E7EB; color:#6B7280; border-radius:4px; padding:2px 5px;">카테고리별</div>
+                </div>
+                <div class="mini-grid">
+                  <div class="mini-card">
+                    <div class="mini-img" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A);">🧥</div>
+                    <div class="mini-text">패딩 점퍼</div>
+                    <div class="mini-sub">겨울 보관함</div>
+                  </div>
+                  <div class="mini-card">
+                    <div class="mini-img" style="background:linear-gradient(135deg,#E0E7FF,#C7D2FE);">👔</div>
+                    <div class="mini-text">셔츠</div>
+                    <div class="mini-sub">여름 보관함</div>
+                  </div>
+                  <div class="mini-card">
+                    <div class="mini-img" style="background:linear-gradient(135deg,#FCE7F3,#FBCFE8);">🧣</div>
+                    <div class="mini-text">머플러</div>
+                    <div class="mini-sub">겨울 보관함</div>
+                  </div>
+                  <div class="mini-card">
+                    <div class="mini-img" style="background:linear-gradient(135deg,#D1FAE5,#6EE7B7);">👗</div>
+                    <div class="mini-text">원피스</div>
+                    <div class="mini-sub">여름 보관함</div>
+                  </div>
+                </div>
+              </div>
+              <div style="position: relative; height: 0;">
+                <div class="mini-fab" style="background:#10B981;">AI</div>
+              </div>
+              <div class="phone-navbar">
+                <div class="nav-item"><div class="nav-icon">🏠</div><div>홈</div></div>
+                <div class="nav-item active"><div class="nav-icon">👕</div><div>전체 옷</div></div>
+                <div class="nav-item"><div class="nav-icon">🔍</div><div>검색</div></div>
+                <div class="nav-item"><div class="nav-icon">📷</div><div>QR</div></div>
+                <div class="nav-item"><div class="nav-icon">🤖</div><div>AI 정리</div></div>
+                <div class="nav-item"><div class="nav-icon">👤</div><div>나의</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-label">전체 옷 (그리드)</div>
+          <div class="phone-route">/all-clothes</div>
+        </div>
+      </div>
+
+      <div class="arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-label">트리 뷰 전환</div>
+      </div>
+
+      <!-- AllClothesScreen 트리 뷰 -->
+      <div class="flow-step">
+        <div class="phone">
+          <div class="phone-frame" style="min-height: 280px;">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-appbar">
+                <div class="phone-appbar-title">전체 옷</div>
+                <div class="phone-appbar-icon">🌲</div>
+              </div>
+              <div class="phone-body">
+                <div style="display:flex; gap:3px; margin-bottom:6px;">
+                  <div style="font-size:7px; background:#4F46E5; color:white; border-radius:4px; padding:2px 5px; font-weight:700;">보관함별</div>
+                  <div style="font-size:7px; background:#E5E7EB; color:#6B7280; border-radius:4px; padding:2px 5px;">카테고리별</div>
+                </div>
+                <div style="font-family:monospace; font-size:7px; color:#374151; line-height:1.8;">
+                  <div style="color:#4F46E5; font-weight:700;">▼ 겨울 보관함 (5)</div>
+                  <div style="padding-left:8px;">├─ 🧥 패딩 점퍼</div>
+                  <div style="padding-left:8px;">├─ 🧣 머플러</div>
+                  <div style="padding-left:8px;">└─ 🧤 장갑</div>
+                  <div style="color:#4F46E5; font-weight:700; margin-top:4px;">▶ 여름 보관함 (8)</div>
+                  <div style="color:#9CA3AF; padding-left:8px; font-size:6px;">(접힌 상태)</div>
+                </div>
+              </div>
+              <div class="phone-navbar">
+                <div class="nav-item"><div class="nav-icon">🏠</div><div>홈</div></div>
+                <div class="nav-item active"><div class="nav-icon">👕</div><div>전체 옷</div></div>
+                <div class="nav-item"><div class="nav-icon">🔍</div><div>검색</div></div>
+                <div class="nav-item"><div class="nav-icon">📷</div><div>QR</div></div>
+                <div class="nav-item"><div class="nav-icon">🤖</div><div>AI 정리</div></div>
+                <div class="nav-item"><div class="nav-icon">👤</div><div>나의</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-label">전체 옷 (트리)</div>
+          <div class="phone-route">/all-clothes</div>
+        </div>
+      </div>
+
+      <div class="arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-label">AI FAB 탭</div>
+      </div>
+
+      <!-- AI 자동 분류 -->
+      <div class="flow-step">
+        <div class="phone">
+          <div class="phone-frame" style="min-height: 280px;">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-appbar">
+                <div class="phone-appbar-title">AI 자동 분류</div>
+              </div>
+              <div class="phone-body">
+                <div style="text-align:center; padding:12px 0;">
+                  <div style="font-size:7px; color:#9CA3AF; margin-bottom:8px;">미분류 옷 3개를 분류합니다</div>
+                  <div class="mini-progress"><div class="mini-progress-bar" style="width:40%; background:linear-gradient(90deg,#10B981,#059669);"></div></div>
+                  <div style="font-size:7px; color:#374151; margin-top:4px;">키워드 매칭 → AI 분류 중...</div>
+                </div>
+                <div style="margin-top:6px;">
+                  <div class="mini-result">
+                    <div class="mini-result-img" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A);"></div>
+                    <div>
+                      <div style="font-size:8px; font-weight:700;">티셔츠</div>
+                      <div class="mini-tags"><span class="mini-tag" style="background:#D1FAE5; color:#065F46;">상의</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-label">AI 자동 분류</div>
+          <div class="phone-route">/all-clothes</div>
         </div>
       </div>
 
@@ -1468,6 +1673,24 @@
           <td>OS 네이티브 결제 UI</td>
         </tr>
         <tr>
+          <td>NavigationBar</td>
+          <td>전체 옷 탭 (두 번째)</td>
+          <td><span class="route-badge">/all-clothes</span></td>
+          <td>AllClothesScreen — 그리드/트리 전환 가능</td>
+        </tr>
+        <tr>
+          <td>AllClothesScreen</td>
+          <td>AI FAB 탭 (미분류 있을 때)</td>
+          <td><span class="route-badge">/all-clothes</span> (분류 시작)</td>
+          <td>키워드 매칭 → AI API 순서로 분류</td>
+        </tr>
+        <tr>
+          <td>AllClothesScreen</td>
+          <td>옷 카드 탭</td>
+          <td><span class="route-badge">/cloth/:id</span></td>
+          <td></td>
+        </tr>
+        <tr>
           <td>직접 URL</td>
           <td>—</td>
           <td><span class="route-badge">/admin</span></td>
@@ -1479,8 +1702,8 @@
 </section>
 
 <footer>
-  <div><strong>MyStorage</strong> 스토리보드 v1.0</div>
-  <div>Flutter · GoRouter · Supabase · BLoC</div>
+  <div><strong>MyStorage</strong> 스토리보드 v1.2</div>
+  <div>Flutter · GoRouter · Supabase · BLoC · 2026-12-17</div>
 </footer>
 
 </body>

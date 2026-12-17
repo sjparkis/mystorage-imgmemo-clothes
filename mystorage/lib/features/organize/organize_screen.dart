@@ -5,6 +5,7 @@ import '../../data/repositories/storage_repository.dart';
 import '../../data/models/cloth.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/organize_service.dart';
+import '../../core/widgets/app_loading.dart';
 
 enum _Phase { settings, loading, results }
 
@@ -238,15 +239,8 @@ class _OrganizeScreenState extends State<OrganizeScreen> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const SizedBox(
-            width: 32,
-            height: 32,
-            child: CircularProgressIndicator(
-              strokeWidth: 1.5,
-              color: Color(0xFF8B7355),
-            ),
-          ),
-          const SizedBox(height: 24),
+          const AppLoading(type: AppLoadingType.ai, size: 180),
+          const SizedBox(height: 8),
           Text(
             l10n.orgAnalyzing,
             style: GoogleFonts.cormorant(

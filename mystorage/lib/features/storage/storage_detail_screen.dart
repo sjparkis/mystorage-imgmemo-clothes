@@ -6,6 +6,7 @@ import '../../data/repositories/cloth_repository.dart';
 import '../../data/models/storage_location.dart';
 import '../../data/models/cloth.dart';
 import '../../l10n/app_localizations.dart';
+import '../../core/widgets/app_loading.dart';
 
 class StorageDetailScreen extends StatefulWidget {
   final String storageId;
@@ -35,11 +36,16 @@ class _StorageDetailScreenState extends State<StorageDetailScreen> {
 
   Future<void> _load() async {
     setState(() { _loading = true; _error = null; });
+    final start = DateTime.now();
     try {
       final results = await Future.wait([
         _storageRepo.fetchById(widget.storageId),
         _clothRepo.fetchByStorage(widget.storageId),
       ]);
+      final elapsed = DateTime.now().difference(start).inMilliseconds;
+      if (elapsed < 2000) {
+        await Future.delayed(Duration(milliseconds: 2000 - elapsed));
+      }
       if (mounted) {
         setState(() {
           _storage = results[0] as StorageLocation;
@@ -171,7 +177,7 @@ class _StorageDetailScreenState extends State<StorageDetailScreen> {
     if (_loading) {
       return const Scaffold(
         backgroundColor: Color(0xFFF7F3EE),
-        body: Center(child: CircularProgressIndicator(strokeWidth: 1.5, color: Color(0xFF8B7355))),
+        body: const AppLoading(),
       );
     }
     if (_error != null || storage == null) {
@@ -272,9 +278,9 @@ class _StorageDetailScreenState extends State<StorageDetailScreen> {
           : GridView.builder(
               padding: EdgeInsets.fromLTRB(16, 20, 16, _isSelecting ? 120 : 100),
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                childAspectRatio: 0.8,
-                mainAxisSpacing: 16,
+                crossAxisCount: 3,
+                childAspectRatio: 0.78,
+                mainAxisSpacing: 20,
                 crossAxisSpacing: 12,
               ),
               itemCount: _clothes.length,
@@ -419,7 +425,9 @@ class _ClothCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
-            child: Stack(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: Stack(
               fit: StackFit.expand,
               children: [
                 Opacity(
@@ -494,6 +502,7 @@ class _ClothCard extends StatelessWidget {
                     ),
                   ),
               ],
+            ),
             ),
           ),
           const SizedBox(height: 8),
