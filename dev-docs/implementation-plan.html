@@ -6,8 +6,8 @@
   <title>MyStorage - 구현 계획서</title>
   <style>
     :root {
-      --primary: #4F46E5;
-      --primary-light: #EEF2FF;
+      --primary: #8B7355;
+      --primary-light: #F7F3EE;
       --secondary: #10B981;
       --secondary-light: #ECFDF5;
       --accent: #F59E0B;
@@ -39,7 +39,7 @@
 
     /* ── 커버 ── */
     .cover {
-      background: linear-gradient(135deg, #1E1B4B 0%, #4F46E5 100%);
+      background: linear-gradient(135deg, #1C1510 0%, #2C1E14 100%);
       color: white;
       padding: 72px 48px 56px;
       position: relative;
@@ -377,12 +377,12 @@
 <!-- 커버 -->
 <div class="cover">
   <div class="container">
-    <div class="cover-badge">구현 계획서 v2.0</div>
+    <div class="cover-badge">구현 계획서 v2.1</div>
     <h1>MyStorage</h1>
     <p class="subtitle">Flutter + Supabase 올인원 구현 계획 — Phase 1 · 2 · 3</p>
     <div class="cover-meta">
-      <span>작성일: 2026-11-24</span>
-      <span>총 태스크: 14개</span>
+      <span>갱신일: 2026-12-17</span>
+      <span>총 태스크: 14개 + 추가 구현 완료</span>
       <span>Tech: Flutter · Supabase · Anthropic Claude · RevenueCat</span>
     </div>
   </div>
@@ -394,6 +394,7 @@
     <span class="toc-label">목차</span>
     <a href="#overview">개요</a>
     <a href="#filestructure">파일 구조</a>
+    <a href="#additional">추가 구현 완료</a>
     <a href="#phase1">Phase 1 — Foundation</a>
     <a href="#phase2">Phase 2 — 핵심 기능</a>
     <a href="#phase3">Phase 3 — 결제 & Admin</a>
@@ -497,10 +498,10 @@
 │   │   ├── <span class="file">voice_search_service.dart</span> <span class="comment"># STT + 자연어 파싱 Edge Function</span>
 │   │   └── <span class="file">subscription_service.dart</span> <span class="comment"># RevenueCat SDK + 플랜 제한 체크</span>
 │   └── <span class="dir">features/</span>
-│       ├── <span class="dir">auth/</span>           <span class="comment"># login_screen, auth_bloc</span>
+│       ├── <span class="dir">auth/</span>           <span class="comment"># login_screen (인트로+폼 2단계), signup_screen, auth_bloc</span>
 │       ├── <span class="dir">home/</span>           <span class="comment"># home_screen, storage_card</span>
 │       ├── <span class="dir">storage/</span>        <span class="comment"># storage_detail_screen, add_storage_screen</span>
-│       ├── <span class="dir">cloth/</span>          <span class="comment"># add_cloth_screen, cloth_detail_screen, tag_chip</span>
+│       ├── <span class="dir">cloth/</span>          <span class="comment"># add_cloth_screen, cloth_detail_screen, tag_chip, all_clothes_screen</span>
 │       ├── <span class="dir">search/</span>         <span class="comment"># search_screen, voice_search_button</span>
 │       ├── <span class="dir">qr/</span>             <span class="comment"># qr_scan_screen, qr_sticker_screen</span>
 │       ├── <span class="dir">subscription/</span>   <span class="comment"># pricing_screen</span>
@@ -508,6 +509,154 @@
 └── <span class="dir">test/</span>
     ├── <span class="dir">repositories/</span>
     └── <span class="dir">services/</span>
+    </div>
+  </div>
+</section>
+
+<!-- 추가 구현 완료 (2026-12-17) -->
+<section id="additional" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number" style="background:#059669;">추가 구현 완료</div>
+      <h2>추가 구현 완료 항목 (2026-12-17)</h2>
+      <p>기존 Phase 계획 외 이번 세션에서 구현 완료된 기능</p>
+    </div>
+
+    <div class="tasks-list">
+
+      <!-- 앱 아이콘 변경 -->
+      <div class="task-card">
+        <div class="task-header" onclick="toggle(this)">
+          <div class="task-number" style="background:#D1FAE5; color:#059669;">A1</div>
+          <div>
+            <div class="task-title">앱 아이콘 변경 — 서랍장 소녀 캐릭터</div>
+            <div class="task-files-preview">assets/icon/app_icon.png · assets/images/character_wardrobe.png</div>
+          </div>
+          <div class="task-toggle">▼</div>
+        </div>
+        <div class="task-body">
+          <div class="steps">
+            <div class="step">
+              <div class="step-check done" onclick="checkStep(this)">✓</div>
+              <div class="step-content">
+                <div class="step-title done">서랍장 문틈의 귀여운 소녀 캐릭터 아이콘 적용</div>
+                <div style="font-size: 13px; color: var(--gray-700); line-height: 1.6; margin-top: 8px;">
+                  <span class="file-tag file-modify">assets/icon/app_icon.png</span>
+                  <span class="file-tag file-modify">assets/images/character_wardrobe.png</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 로그인 화면 개편 -->
+      <div class="task-card">
+        <div class="task-header" onclick="toggle(this)">
+          <div class="task-number" style="background:#D1FAE5; color:#059669;">A2</div>
+          <div>
+            <div class="task-title">로그인 화면 개편 — 인트로 + 비밀번호 토글</div>
+            <div class="task-files-preview">lib/features/auth/login_screen.dart · lib/features/auth/signup_screen.dart</div>
+          </div>
+          <div class="task-toggle">▼</div>
+        </div>
+        <div class="task-body">
+          <div class="steps">
+            <div class="step">
+              <div class="step-check done" onclick="checkStep(this)">✓</div>
+              <div class="step-content">
+                <div class="step-title done">인트로 모드 — 캐릭터 히어로 이미지 (상단 50%) + MY STORAGE + ENTER 버튼</div>
+                <div style="font-size: 13px; color: var(--gray-700); margin-top: 6px; line-height: 1.6;">
+                  배경: 보라-다크브라운 그라디언트 (0xFF1A1230 → 0xFF1C1510)<br>
+                  캐릭터 이미지: BoxFit.cover · 하단 페이드 그라디언트<br>
+                  ENTER 버튼 → AnimatedSwitcher로 로그인 폼 전환
+                </div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-check done" onclick="checkStep(this)">✓</div>
+              <div class="step-content">
+                <div class="step-title done">비밀번호 필드 보기/숨기기 토글 추가 (login_screen, signup_screen 모두)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI 그룹 분류 -->
+      <div class="task-card">
+        <div class="task-header" onclick="toggle(this)">
+          <div class="task-number" style="background:#D1FAE5; color:#059669;">A3</div>
+          <div>
+            <div class="task-title">AI 의류 그룹 분류 — group 태그 카테고리 추가</div>
+            <div class="task-files-preview">supabase/functions/analyze-clothing/index.ts · tags.category</div>
+          </div>
+          <div class="task-toggle">▼</div>
+        </div>
+        <div class="task-body">
+          <div class="steps">
+            <div class="step">
+              <div class="step-check done" onclick="checkStep(this)">✓</div>
+              <div class="step-content">
+                <div class="step-title done">tags.category 에 'group' 값 허용 (아우터/상의/하의/액세사리)</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-check done" onclick="checkStep(this)">✓</div>
+              <div class="step-content">
+                <div class="step-title done">analyze-clothing Edge Function에 group 필드 추가</div>
+                <div style="font-size: 12px; color: var(--gray-500); margin-top: 6px; line-height: 1.6;">
+                  <strong>아우터:</strong> 코트, 패딩, 다운, 가디건, 자켓, 잠바, 바람막이<br>
+                  <strong>상의:</strong> 티셔츠, 반팔티, 셔츠, 니트, 후드티<br>
+                  <strong>하의:</strong> 데님 팬츠, 슬랙스, 치노(면바지)<br>
+                  <strong>액세사리:</strong> 모자, 스카프, 비니, 넥타이
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 전체 옷 보기 화면 -->
+      <div class="task-card">
+        <div class="task-header" onclick="toggle(this)">
+          <div class="task-number" style="background:#D1FAE5; color:#059669;">A4</div>
+          <div>
+            <div class="task-title">전체 옷 보기 화면 추가 (AllClothesScreen)</div>
+            <div class="task-files-preview">lib/features/cloth/all_clothes_screen.dart · lib/core/router.dart</div>
+          </div>
+          <div class="task-toggle">▼</div>
+        </div>
+        <div class="task-body">
+          <div class="steps">
+            <div class="step">
+              <div class="step-check done" onclick="checkStep(this)">✓</div>
+              <div class="step-content">
+                <div class="step-title done">하단 네비게이션 5개 → 6개 확장 (홈/전체 옷/검색/QR/AI 정리/나의)</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-check done" onclick="checkStep(this)">✓</div>
+              <div class="step-content">
+                <div class="step-title done">보관함별 / 카테고리별 탭 2개</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-check done" onclick="checkStep(this)">✓</div>
+              <div class="step-content">
+                <div class="step-title done">그리드 뷰 / 트리 뷰 전환 — 트리: 파일 탐색기 스타일 (├─/└─ 연결선, 폴더 열기/닫기)</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-check done" onclick="checkStep(this)">✓</div>
+              <div class="step-content">
+                <div class="step-title done">AI 자동 분류 FAB — 미분류 옷이 있을 때만 표시 · 키워드 매칭 → AI API 순서</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -1706,7 +1855,7 @@ supabase secrets set ANTHROPIC_API_KEY=sk-ant-...</pre>
 </section>
 
 <div class="footer">
-  <strong>MyStorage</strong> — 구현 계획서 v1.0 · Flutter + Supabase 올인원 · 2026-11-23
+  <strong>MyStorage</strong> — 구현 계획서 v2.1 · Flutter + Supabase 올인원 · 갱신 2026-12-17
 </div>
 
 <script>

@@ -123,148 +123,142 @@ class _LoginViewState extends State<_LoginView> {
     return Stack(
       key: const ValueKey('intro'),
       children: [
+        // 배경 그라디언트 (보라 → 다크 브라운)
         Container(
           width: double.infinity,
           height: double.infinity,
           decoration: const BoxDecoration(
             gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
               colors: [
-                Color(0xFF2A1F14),
+                Color(0xFF1A1230),
+                Color(0xFF1C1218),
                 Color(0xFF1C1510),
-                Color(0xFF0E0B08),
               ],
-              stops: [0, 0.5, 1],
+              stops: [0.0, 0.5, 1.0],
             ),
           ),
         ),
-        Positioned(
-          top: -size.height * 0.15,
-          right: -size.width * 0.2,
-          child: Container(
-            width: size.width * 0.8,
-            height: size.width * 0.8,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: const Color(0xFF8B7355).withValues(alpha: 0.15),
-                width: 1,
-              ),
-            ),
-          ),
-        ),
-        Positioned(
-          bottom: size.height * 0.15,
-          left: -size.width * 0.3,
-          child: Container(
-            width: size.width * 0.7,
-            height: size.width * 0.7,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: const Color(0xFF8B7355).withValues(alpha: 0.1),
-                width: 1,
-              ),
-            ),
-          ),
-        ),
-        SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 36),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+        Column(
+          children: [
+            // 캐릭터 히어로 영역
+            Stack(
               children: [
-                const Spacer(flex: 1),
-                Text(
-                  'MY',
-                  style: GoogleFonts.playfairDisplay(
-                    fontSize: 72,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.white,
-                    height: 0.9,
-                    letterSpacing: -2,
-                  ).copyWith(fontFamilyFallback: const ['ChosunSm']),
-                ),
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    'STORAGE',
-                    style: GoogleFonts.playfairDisplay(
-                      fontSize: 72,
-                      fontWeight: FontWeight.w700,
-                      color: const Color(0xFF8B7355),
-                      height: 0.9,
-                      letterSpacing: -2,
-                    ).copyWith(fontFamilyFallback: const ['ChosunSm']),
+                SizedBox(
+                  width: double.infinity,
+                  height: size.height * 0.5,
+                  child: Image.asset(
+                    'assets/images/character_wardrobe.png',
+                    fit: BoxFit.cover,
+                    alignment: Alignment.topCenter,
                   ),
                 ),
-                const SizedBox(height: 20),
-                Container(width: 40, height: 1, color: const Color(0xFF8B7355)),
-                const SizedBox(height: 14),
-                Text(
-                  l10n.loginSubtitle,
-                  style: GoogleFonts.cormorant(
-                    fontSize: 16,
-                    color: const Color(0xFF9B8E7E),
-                    letterSpacing: 2,
-                    fontWeight: FontWeight.w400,
-                  ).copyWith(fontFamilyFallback: const ['ChosunSm']),
-                ),
-                const Spacer(flex: 1),
-                Center(
-                  child: ShaderMask(
-                    shaderCallback: (rect) => LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [Colors.white, Colors.white, Colors.transparent],
-                      stops: const [0.0, 0.75, 1.0],
-                    ).createShader(rect),
-                    blendMode: BlendMode.dstIn,
-                    child: Image.asset(
-                      'assets/images/character.png',
-                      width: size.width * 0.65,
-                    ),
-                  ),
-                ),
-                const Spacer(flex: 1),
-                GestureDetector(
-                  onTap: () => setState(() => _showForm = true),
+                // 하단 페이드
+                Positioned.fill(
                   child: Container(
-                    width: double.infinity,
-                    height: 54,
-                    color: const Color(0xFF8B7355),
-                    alignment: Alignment.center,
-                    child: Text(
-                      'ENTER',
-                      style: GoogleFonts.inter(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 3,
-                        color: const Color(0xFFFFFBF7),
-                      ).copyWith(fontFamilyFallback: const ['ChosunSm']),
+                    decoration: const BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Colors.transparent, Color(0xFF1C1510)],
+                        stops: [0.55, 1.0],
+                      ),
                     ),
                   ),
                 ),
-                const SizedBox(height: 16),
-                Center(
-                  child: GestureDetector(
-                    onTap: () => context.push('/signup'),
-                    child: Text(
-                      'New here?  JOIN',
-                      style: GoogleFonts.inter(
-                        fontSize: 11,
-                        color: const Color(0xFF6B5E50),
-                        letterSpacing: 1,
-                      ).copyWith(fontFamilyFallback: const ['ChosunSm']),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 48),
+                // 상단 SafeArea 패딩 확보
+                const SizedBox(height: 0),
               ],
             ),
-          ),
+            // 텍스트 + 버튼
+            Expanded(
+              child: Container(
+                color: const Color(0xFF1C1510),
+                child: SafeArea(
+                  top: false,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(36, 0, 36, 0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'MY',
+                          style: GoogleFonts.playfairDisplay(
+                            fontSize: 64,
+                            fontWeight: FontWeight.w700,
+                            color: Colors.white,
+                            height: 0.9,
+                            letterSpacing: -2,
+                          ).copyWith(fontFamilyFallback: const ['ChosunSm']),
+                        ),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            'STORAGE',
+                            style: GoogleFonts.playfairDisplay(
+                              fontSize: 64,
+                              fontWeight: FontWeight.w700,
+                              color: const Color(0xFF8B7355),
+                              height: 0.9,
+                              letterSpacing: -2,
+                            ).copyWith(fontFamilyFallback: const ['ChosunSm']),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        Container(width: 40, height: 1, color: const Color(0xFF8B7355)),
+                        const SizedBox(height: 10),
+                        Text(
+                          l10n.loginSubtitle,
+                          style: GoogleFonts.cormorant(
+                            fontSize: 15,
+                            color: const Color(0xFF9B8E7E),
+                            letterSpacing: 2,
+                            fontWeight: FontWeight.w400,
+                          ).copyWith(fontFamilyFallback: const ['ChosunSm']),
+                        ),
+                        const Spacer(),
+                        GestureDetector(
+                          onTap: () => setState(() => _showForm = true),
+                          child: Container(
+                            width: double.infinity,
+                            height: 54,
+                            color: const Color(0xFF8B7355),
+                            alignment: Alignment.center,
+                            child: Text(
+                              'ENTER',
+                              style: GoogleFonts.inter(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 3,
+                                color: const Color(0xFFFFFBF7),
+                              ).copyWith(fontFamilyFallback: const ['ChosunSm']),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        Center(
+                          child: GestureDetector(
+                            onTap: () => context.push('/signup'),
+                            child: Text(
+                              'New here?  JOIN',
+                              style: GoogleFonts.inter(
+                                fontSize: 11,
+                                color: const Color(0xFF6B5E50),
+                                letterSpacing: 1,
+                              ).copyWith(fontFamilyFallback: const ['ChosunSm']),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 36),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ],
     );

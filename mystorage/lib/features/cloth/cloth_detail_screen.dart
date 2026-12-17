@@ -8,6 +8,7 @@ import '../../data/repositories/cloth_repository.dart';
 import '../../data/repositories/storage_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/ai_tag_service.dart';
+import '../../core/widgets/app_loading.dart';
 
 class ClothDetailScreen extends StatefulWidget {
   final String clothId;
@@ -160,7 +161,8 @@ class _ClothDetailScreenState extends State<ClothDetailScreen> {
   Widget build(BuildContext context) {
     if (_loading) {
       return const Scaffold(
-        body: Center(child: CircularProgressIndicator(strokeWidth: 1.5)),
+        backgroundColor: Color(0xFFF7F3EE),
+        body: AppLoading(),
       );
     }
     if (_cloth == null) {

@@ -6,10 +6,10 @@
   <title>MyStorage - 옷 보관 위치 앱 설계서 v1.1</title>
   <style>
     :root {
-      --primary: #4F46E5;
-      --primary-light: #EEF2FF;
-      --secondary: #10B981;
-      --secondary-light: #ECFDF5;
+      --primary: #8B7355;
+      --primary-light: #F7F3EE;
+      --secondary: #5C4A32;
+      --secondary-light: #EDE8E0;
       --accent: #F59E0B;
       --accent-light: #FFFBEB;
       --danger: #EF4444;
@@ -38,7 +38,7 @@
 
     /* ── 커버 ── */
     .cover {
-      background: linear-gradient(135deg, var(--primary) 0%, #7C3AED 100%);
+      background: linear-gradient(135deg, #1C1510 0%, #2C1E14 100%);
       color: white;
       padding: 80px 48px 60px;
       position: relative;
@@ -931,13 +931,13 @@
 <!-- 커버 -->
 <div class="cover">
   <div class="container">
-    <div class="cover-badge">설계서 v2.0</div>
+    <div class="cover-badge">설계서 v2.1</div>
     <h1>MyStorage</h1>
     <p class="subtitle">옷 보관 위치 사진/QR/AI 음성 검색 앱</p>
     <div class="cover-meta">
-      <span>작성일: 2026-11-24</span>
+      <span>갱신일: 2026-12-17</span>
       <span>플랫폼: Flutter + Supabase + Anthropic Claude</span>
-      <span>상태: 설계 완료 (Warm Atelier 디자인 시스템)</span>
+      <span>상태: 운영 중 (전체 옷 보기 · AI 그룹 분류 추가)</span>
     </div>
   </div>
 </div>
@@ -952,8 +952,10 @@
     <a href="#datamodel">데이터 모델</a>
     <a href="#uxflow">UX Flow</a>
     <a href="#mockups">화면 목업</a>
+    <a href="#allclothes">전체 옷 보기</a>
     <a href="#offline">오프라인</a>
     <a href="#ai">AI 통합</a>
+    <a href="#aigroup">AI 그룹 분류</a>
     <a href="#voice">AI 음성 검색</a>
     <a href="#pricing">결제 플랜</a>
     <a href="#security">보안</a>
@@ -1280,7 +1282,7 @@
         <div class="erd-table-body">
           <div class="erd-field"><span class="field-pk">PK</span><span class="field-name">id</span><span class="field-type">uuid</span></div>
           <div class="erd-field"><span style="width:28px"></span><span class="field-name">name</span><span class="field-type">text</span></div>
-          <div class="erd-field"><span style="width:28px"></span><span class="field-name">category</span><span class="field-type">enum(color, type, season, brand, custom)</span></div>
+          <div class="erd-field"><span style="width:28px"></span><span class="field-name">category</span><span class="field-type">enum(color, type, season, brand, group, custom)</span></div>
           <div class="erd-field" style="border-top:1px dashed var(--gray-200); margin-top:4px; padding-top:10px;"><span class="field-fk">FK</span><span class="field-name">cloth_id</span><span class="field-type">uuid → clothes</span></div>
           <div class="erd-field"><span class="field-fk">FK</span><span class="field-name">tag_id</span><span class="field-type">uuid → tags</span></div>
           <div class="erd-field"><span style="width:28px"></span><span class="field-name">ai_generated</span><span class="field-type">boolean</span></div>
@@ -1431,8 +1433,10 @@
             </div>
             <div class="phone-nav">
               <div class="nav-item active"><span>🏠</span><span>홈</span></div>
+              <div class="nav-item"><span>👕</span><span>전체 옷</span></div>
               <div class="nav-item"><span>🔍</span><span>검색</span></div>
               <div class="nav-item"><span>📷</span><span>QR</span></div>
+              <div class="nav-item"><span>🤖</span><span>AI 정리</span></div>
               <div class="nav-item"><span>👤</span><span>나의</span></div>
             </div>
           </div>
@@ -1489,8 +1493,10 @@
             </div>
             <div class="phone-nav">
               <div class="nav-item active"><span>🏠</span><span>홈</span></div>
+              <div class="nav-item"><span>👕</span><span>전체 옷</span></div>
               <div class="nav-item"><span>🔍</span><span>검색</span></div>
               <div class="nav-item"><span>📷</span><span>QR</span></div>
+              <div class="nav-item"><span>🤖</span><span>AI 정리</span></div>
               <div class="nav-item"><span>👤</span><span>나의</span></div>
             </div>
           </div>
@@ -1526,8 +1532,10 @@
             </div>
             <div class="phone-nav">
               <div class="nav-item active"><span>🏠</span><span>홈</span></div>
+              <div class="nav-item"><span>👕</span><span>전체 옷</span></div>
               <div class="nav-item"><span>🔍</span><span>검색</span></div>
               <div class="nav-item"><span>📷</span><span>QR</span></div>
+              <div class="nav-item"><span>🤖</span><span>AI 정리</span></div>
               <div class="nav-item"><span>👤</span><span>나의</span></div>
             </div>
           </div>
@@ -1573,8 +1581,10 @@
             </div>
             <div class="phone-nav">
               <div class="nav-item"><span>🏠</span><span>홈</span></div>
+              <div class="nav-item"><span>👕</span><span>전체 옷</span></div>
               <div class="nav-item active"><span>🔍</span><span>검색</span></div>
               <div class="nav-item"><span>📷</span><span>QR</span></div>
+              <div class="nav-item"><span>🤖</span><span>AI 정리</span></div>
               <div class="nav-item"><span>👤</span><span>나의</span></div>
             </div>
           </div>
@@ -1618,8 +1628,10 @@
             </div>
             <div class="phone-nav">
               <div class="nav-item"><span>🏠</span><span>홈</span></div>
+              <div class="nav-item"><span>👕</span><span>전체 옷</span></div>
               <div class="nav-item active"><span>🔍</span><span>검색</span></div>
               <div class="nav-item"><span>📷</span><span>QR</span></div>
+              <div class="nav-item"><span>🤖</span><span>AI 정리</span></div>
               <div class="nav-item"><span>👤</span><span>나의</span></div>
             </div>
           </div>
@@ -1657,8 +1669,10 @@
             </div>
             <div class="phone-nav">
               <div class="nav-item"><span>🏠</span><span>홈</span></div>
+              <div class="nav-item"><span>👕</span><span>전체 옷</span></div>
               <div class="nav-item"><span>🔍</span><span>검색</span></div>
               <div class="nav-item active"><span>📷</span><span>QR</span></div>
+              <div class="nav-item"><span>🤖</span><span>AI 정리</span></div>
               <div class="nav-item"><span>👤</span><span>나의</span></div>
             </div>
           </div>
@@ -1666,6 +1680,68 @@
       </div>
 
     </div>
+  </div>
+</section>
+
+<!-- 6.5. 전체 옷 보기 화면 -->
+<section id="allclothes" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">Section 06.5</div>
+      <h2>전체 옷 보기 (AllClothesScreen)</h2>
+      <p>모든 보관함의 옷을 한 화면에서 보관함별 / 카테고리별로 탐색하는 화면</p>
+    </div>
+
+    <div class="card" style="margin-bottom: 24px;">
+      <div class="card-title">화면 구성</div>
+      <div class="grid-2">
+        <div>
+          <p style="font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 10px;">탭 구성</p>
+          <ul style="padding-left: 18px; font-size: 14px; color: var(--gray-700); line-height: 2.2;">
+            <li><strong>보관함별 보기</strong> — 보관함 단위로 그룹화</li>
+            <li><strong>카테고리별 보기</strong> — AI group 태그 기준으로 그룹화 (아우터/상의/하의/액세사리)</li>
+          </ul>
+        </div>
+        <div>
+          <p style="font-size: 14px; font-weight: 700; color: var(--secondary); margin-bottom: 10px;">뷰 모드</p>
+          <ul style="padding-left: 18px; font-size: 14px; color: var(--gray-700); line-height: 2.2;">
+            <li><strong>그리드 뷰</strong> — 2열 카드 그리드 (기본)</li>
+            <li><strong>트리 뷰</strong> — 파일 탐색기 스타일 (├─/└─ 연결선, 폴더 열기/닫기)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 24px;">
+      <div class="card-title">AI 자동 분류 FAB</div>
+      <div style="font-size: 14px; color: var(--gray-700); line-height: 1.8;">
+        <p style="margin-bottom: 12px;">미분류 옷(group 태그 없음)이 존재할 때만 FAB 버튼이 표시됩니다.</p>
+        <div style="display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; align-items: start;">
+          <strong style="color: var(--primary);">1단계</strong>
+          <span>키워드 매칭 — 옷 이름에 "코트", "패딩", "니트" 등 포함 여부로 먼저 분류</span>
+          <strong style="color: var(--primary);">2단계</strong>
+          <span>AI API 호출 — 키워드 매칭 실패 시 Supabase Edge Function (analyze-clothing)에 group 필드 요청</span>
+          <strong style="color: var(--secondary);">결과</strong>
+          <span>tags 테이블에 category='group'인 태그 추가 → clothes_tags 연결</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">라우트 및 파일</div>
+      <table class="rls-table">
+        <thead>
+          <tr><th>항목</th><th>내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>라우트</td><td><code>/all-clothes</code></td></tr>
+          <tr><td>화면 파일</td><td><code>lib/features/cloth/all_clothes_screen.dart</code></td></tr>
+          <tr><td>NavBar 위치</td><td>두 번째 탭 (index 1) · 아이콘: checkroom</td></tr>
+          <tr><td>FAB 조건</td><td>group 태그가 없는 clothes 레코드가 1개 이상일 때</td></tr>
+        </tbody>
+      </table>
+    </div>
+
   </div>
 </section>
 
@@ -1853,6 +1929,85 @@
         </table>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- 8.5. AI 그룹 분류 -->
+<section id="aigroup" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">Section 08.5</div>
+      <h2>AI 의류 그룹 분류</h2>
+      <p>전체 옷 보기에서 AI가 미분류 옷을 아우터 / 상의 / 하의 / 액세사리로 자동 분류</p>
+    </div>
+
+    <div class="card" style="margin-bottom: 24px;">
+      <div class="card-title">그룹 카테고리 정의</div>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+        <div style="background: #EEF2FF; border-radius: 10px; padding: 16px;">
+          <div style="font-size: 20px; margin-bottom: 8px;">🧥</div>
+          <div style="font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 8px;">아우터</div>
+          <div style="font-size: 12px; color: var(--gray-700); line-height: 1.6;">코트, 패딩, 다운, 가디건, 자켓, 잠바, 바람막이, 집업</div>
+        </div>
+        <div style="background: #ECFDF5; border-radius: 10px; padding: 16px;">
+          <div style="font-size: 20px; margin-bottom: 8px;">👕</div>
+          <div style="font-size: 13px; font-weight: 700; color: var(--secondary); margin-bottom: 8px;">상의</div>
+          <div style="font-size: 12px; color: var(--gray-700); line-height: 1.6;">티셔츠, 반팔티, 셔츠, 니트, 후드티, 맨투맨, 블라우스</div>
+        </div>
+        <div style="background: #FFFBEB; border-radius: 10px; padding: 16px;">
+          <div style="font-size: 20px; margin-bottom: 8px;">👖</div>
+          <div style="font-size: 13px; font-weight: 700; color: #92400E; margin-bottom: 8px;">하의</div>
+          <div style="font-size: 12px; color: var(--gray-700); line-height: 1.6;">데님 팬츠, 슬랙스, 치노(면바지), 스커트, 반바지</div>
+        </div>
+        <div style="background: #FDF2F8; border-radius: 10px; padding: 16px;">
+          <div style="font-size: 20px; margin-bottom: 8px;">🎩</div>
+          <div style="font-size: 13px; font-weight: 700; color: #9D174D; margin-bottom: 8px;">액세사리</div>
+          <div style="font-size: 12px; color: var(--gray-700); line-height: 1.6;">모자, 스카프, 비니, 넥타이, 벨트, 양말, 장갑</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 24px;">
+      <div class="card-title">분류 로직 (2단계)</div>
+      <div class="ai-flow">
+        <div class="ai-step">
+          <div class="ai-step-icon" style="background:#EEF2FF;">👕</div>
+          <h4>미분류 옷 감지</h4>
+          <p>group 태그가 없는 clothes 레코드 조회</p>
+        </div>
+        <div class="ai-step-arrow">→</div>
+        <div class="ai-step">
+          <div class="ai-step-icon" style="background:#ECFDF5;">🔑</div>
+          <h4>키워드 매칭</h4>
+          <p>이름 포함 여부로 1차 분류 (로컬 처리, 무료)</p>
+        </div>
+        <div class="ai-step-arrow">→</div>
+        <div class="ai-step">
+          <div class="ai-step-icon" style="background:#FFFBEB;">🤖</div>
+          <h4>AI API 분류</h4>
+          <p>매칭 실패 시 analyze-clothing Edge Function 호출 (group 필드)</p>
+        </div>
+        <div class="ai-step-arrow">→</div>
+        <div class="ai-step">
+          <div class="ai-step-icon" style="background:#D1FAE5;">🏷️</div>
+          <h4>태그 저장</h4>
+          <p>tags(category='group') + clothes_tags 에 추가</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Edge Function 응답 형식 (analyze-clothing)</div>
+      <div style="background: #0F172A; color: #E2E8F0; border-radius: 8px; padding: 20px; font-family: monospace; font-size: 13px; line-height: 1.8;">
+        <div style="color: #64748B; font-style: italic;">// 기존 응답에 group 필드 추가</div>
+        <div>{</div>
+        <div style="padding-left: 20px;"><span style="color: #93C5FD;">"name"</span>: <span style="color: #86EFAC;">"패딩 점퍼"</span>,</div>
+        <div style="padding-left: 20px;"><span style="color: #93C5FD;">"tags"</span>: [<span style="color: #86EFAC;">"패딩"</span>, <span style="color: #86EFAC;">"겨울"</span>, <span style="color: #86EFAC;">"블랙"</span>],</div>
+        <div style="padding-left: 20px;"><span style="color: #FCD34D;">"group"</span>: <span style="color: #86EFAC;">"아우터"</span>  <span style="color: #64748B;">// "아우터" | "상의" | "하의" | "액세사리"</span></div>
+        <div>}</div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -2603,8 +2758,8 @@ supabase functions deploy subscription-webhook</pre>
 
 <!-- Footer -->
 <div class="footer">
-  <strong>MyStorage</strong> — 옷 보관 위치 사진/QR/AI 음성 검색 앱 설계서 v1.2<br>
-  <span style="margin-top:6px; display:block;">Flutter + Supabase 올인원 · 2026-11-23</span>
+  <strong>MyStorage</strong> — 옷 보관 위치 사진/QR/AI 음성 검색 앱 설계서 v2.1<br>
+  <span style="margin-top:6px; display:block;">Flutter + Supabase 올인원 · 전체 옷 보기 · AI 그룹 분류 추가 · 2026-12-17</span>
 </div>
 
 </body>

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../core/widgets/app_loading.dart';
 import '../../data/repositories/storage_repository.dart';
 import '../../data/repositories/cloth_repository.dart';
 import '../../data/repositories/user_settings_repository.dart';
@@ -24,6 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Map<String, dynamic> _visibility = {'show_trash': true, 'show_sale': true};
   bool _loading = true;
   String? _error;
+  static const _minLoadMs = 3000;
 
   @override
   void initState() {
@@ -34,6 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _load() async {
     if (!mounted) return;
     setState(() { _loading = true; _error = null; });
+    final start = DateTime.now();
     try {
       final orgId = await _repo.getOrCreateOrgId();
       await Future.wait([
@@ -45,6 +48,10 @@ class _HomeScreenState extends State<HomeScreen> {
         _clothRepo.fetchCountsByOrg(),
         _settingsRepo.fetchSettings(),
       ]);
+      final elapsed = DateTime.now().difference(start).inMilliseconds;
+      if (elapsed < _minLoadMs) {
+        await Future.delayed(Duration(milliseconds: _minLoadMs - elapsed));
+      }
       if (mounted) {
         final allStorages = results[0] as List<StorageLocation>;
         setState(() {
@@ -115,10 +122,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 childCount: grouped[key]!.length,
               ),
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                crossAxisSpacing: 16,
-                mainAxisSpacing: 28,
-                childAspectRatio: 0.75,
+                crossAxisCount: 3,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 20,
+                childAspectRatio: 0.78,
               ),
             ),
           ),
@@ -178,10 +185,10 @@ class _HomeScreenState extends State<HomeScreen> {
             childCount: visible.length,
           ),
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            crossAxisSpacing: 16,
-            mainAxisSpacing: 28,
-            childAspectRatio: 0.75,
+            crossAxisCount: 3,
+            crossAxisSpacing: 12,
+            mainAxisSpacing: 20,
+            childAspectRatio: 0.78,
           ),
         ),
       ),
@@ -221,12 +228,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
       body: _loading
-          ? const Center(
-              child: CircularProgressIndicator(
-                strokeWidth: 1.5,
-                color: Color(0xFF8B7355),
-              ),
-            )
+          ? const AppLoading()
           : _error != null
               ? Center(
                   child: Column(
